@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+const { getStats, getAllOrders, updateOrderStatus, getUsers } = require('../controllers/adminController');
+const { createProduct, updateProduct, deleteProduct, getProducts } = require('../controllers/productController');
+const { protect } = require('../middleware/auth');
+const { adminAuth } = require('../middleware/adminAuth');
+router.use(protect, adminAuth);
+router.get('/stats', getStats);
+router.get('/orders', getAllOrders);
+router.put('/orders/:id', updateOrderStatus);
+router.get('/users', getUsers);
+router.get('/products', getProducts);
+router.post('/products', createProduct);
+router.put('/products/:id', updateProduct);
+router.delete('/products/:id', deleteProduct);
+module.exports = router;
